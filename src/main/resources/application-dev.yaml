@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-batch-bank
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring-batch-bank-db
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        generate_statistics: true
+    show-sql:
+
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+
+#logging:
+#  level:
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+#    org.hibernate.engine.jdbc.batch.internal.BatchingBatch: DEBUG
+#    org.hibernate.engine.jdbc.batch: DEBUG
+
+
+# log4j
+logging:
+  level:
+    org.springframework.boot.autoconfigure.jdbc: DEBUG
+
+input-file: classpath:/data_100000_transactions.csv
